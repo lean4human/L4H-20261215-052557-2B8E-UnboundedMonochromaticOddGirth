@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-052557-2B8E-UnboundedMonochromaticOddGirth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9c2824bbab7c674280bc4a15af20b28d4441bd6711038fe03a5ec0792481e93f",
+      "source": {
+        "revision": "02fe23c5ddd9cc8c31bcf14b563710891288f12b",
+        "path": "README.md",
+        "sha256": "3aac661cb836362b10fc79755fd68048f5598669fdd214b931c805944a1b5cfa",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "UCSD Erdős graph theory problem collection, Decomposing a complete graph to avoid small odd cycles, second Problem",
+        "prior_credit": "The UCSD entry labels the question as proposed by Erdős and Graham. Day and Johnson attribute the explicit unboundedness question to Fan Chung and answer it affirmatively in Theorem 2 of their 2017 preprint revision."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $f(n)$ be the least integer $m$ such that every $n$-colour edge colouring of $K_{2^n+1}$ contains a monochromatic odd cycle of length at most $m$. Is $f(n)$ unbounded? Equivalently, for every length threshold $r$, does there exist a positive integer $n$ and an $n$-colour edge colouring of $K_{2^n+1}$ in which every monochromatic odd cycle has length at least $r$?",
+          "title": "Unbounded monochromatic odd girth in edge-coloured complete graphs",
+          "value": "A fixed target captures the existence of a colouring at each finite length threshold, the subquestion answered by Day and Johnson."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $f(n)$ 为满足下述条件的最小整数 $m$：完全图 $K_{2^n+1}$ 的每个 $n$ 色边染色都含有长度至多为 $m$ 的单色奇圈。问 $f(n)$ 是否无界。等价地，是否对每个长度阈值 $r$，都存在正整数 $n$ 和 $K_{2^n+1}$ 的一个 $n$ 色边染色，使其中每个单色奇圈的长度都至少为 $r$？",
+          "title": "完全图边染色中单色奇围长的无界性",
+          "value": "固定目标逐个核验长度阈值所需的染色存在性，对应 Day 与 Johnson 已解答的子问。"
+        }
+      }
+    }
+  }
 }
