@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "56bbd8b8532b03a73a212788f968250cfd1e71032ce50e53d5442a47345a2da4",
-      "source": {
-        "revision": "b4580bdf0ef242d4fcbda2a40a7f6b0ad7a03838",
-        "path": "README.md",
-        "sha256": "9fe97f2256b2230ed064012c8bb323d9f7fb0063f524c17269a2a87b20344c5e",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "UCSD Erdős graph theory problem collection, Decomposing a complete graph to avoid small odd cycles, second Problem",
-        "prior_credit": "The UCSD entry labels the question as proposed by Erdős and Graham. Day and Johnson attribute the explicit unboundedness question to Fan Chung and answer it affirmatively in Theorem 2 of their 2017 preprint revision."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $n$, let $f(n)$ be the least integer $m$ such that every $n$-colour edge colouring of $K_{2^n+1}$ contains a monochromatic odd cycle of length at most $m$. Is $f(n)$ unbounded? Equivalently, for every length threshold $r$, does there exist a positive integer $n$ and an $n$-colour edge colouring of $K_{2^n+1}$ in which every monochromatic odd cycle has length at least $r$?",
@@ -36,7 +23,44 @@
           "title": "完全图边染色中单色奇围长的无界性",
           "value": "固定目标逐个核验长度阈值所需的染色存在性，对应 Day 与 Johnson 已解答的子问。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "长度的下界允许等号。单色三角形覆盖阈值零至三，互补的双色五圈覆盖四和五。偶长度不满足 Odd。",
+        "correspondence": {
+          "conclusion": "每个自然数阈值都有一个正颜色数和一份对应染色，其中任一单色简单奇圈长度至少为该阈值。",
+          "correspondence": "Walk u u 指同色子图的闭游走，IsCycle 筛选简单圈，Odd 筛选奇数边长。把旧奇圈长度集合的成员展开再用见证长度代换，得到和新版相同的下界。",
+          "definitions": "颜色子图由所有取得该色的无序边组成，每个颜色使用相同点集。最短单色奇圈是其中各个简单奇圈长度的最小值，题面定义的 f(n) 取这一最小值在所有染色中的最大值。",
+          "hypotheses": "阈值 r 为自然数，颜色数 k 为正整数。完全图有二的 k 次方再加一个顶点，每个不同顶点的无序对得到调色板中的一种颜色。",
+          "reviewer": "site-review-ikyDf0pfg6omd2C3yjgpaHVTDfkjYK6hKdoI0JyFdYA",
+          "scope": "2B8E 的精确范围为 UCSD 第二问。Day–Johnson 定理 2 给出完整书面解答。1975 年原刊给出母题，推论 6 另有充分大颜色数的定量保证。",
+          "source_statement": "UCSD《Decomposing a complete graph to avoid small odd cycles》第二个 Problem 明问 “Is f(n) unbounded as n → ∞?”。Chung 1997 年综述第 75 题也列出无界问，1975 年原刊第 6 节第 (iii) 项定位母题。"
+        },
+        "dependencies": "题仓登记 Lean v4.35.0 和 Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679。固定 Mathlib 的相应源声明支持 Sym2、fromRel、Walk、IsCycle、length 和 Odd。正式 elaboration 回执仍待核实。",
+        "domains": "用 Fin (2 ^ k + 1) 取顶点、Fin k 取颜色，阈值及长度属于自然数。Sym2 包含的对角对会被 fromRel 排除。",
+        "evidence": {
+          "audit_sha256": "d2f27721166ab382238e2d2160a140b60600978f24752e86c54fa70cffc551c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3511ca50c384fbbfc83d6ccb2d1f8eba55c1164fbaedc2aa80ac8dc6d9dc4e06"
+        },
+        "nonvacuity": "若每个颜色子图均无奇圈，每个子图均二分。给顶点记下各颜色的二分侧，各边的颜色使其端点至少在该坐标不同。二的 k 次方个可能标签不足以区分二的 k 次方加一个顶点。",
+        "preparer": "site-publication-b4580bdf0ef242d4fcbda2a40a7f6b0ad7a03838",
+        "reviewer": "site-review-ikyDf0pfg6omd2C3yjgpaHVTDfkjYK6hKdoI0JyFdYA",
+        "source_sha256": "9fe97f2256b2230ed064012c8bb323d9f7fb0063f524c17269a2a87b20344c5e",
+        "target_digest": "56bbd8b8532b03a73a212788f968250cfd1e71032ce50e53d5442a47345a2da4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "UCSD Erdős graph theory problem collection, Decomposing a complete graph to avoid small odd cycles, second Problem",
+        "path": "README.md",
+        "prior_credit": "The UCSD entry labels the question as proposed by Erdős and Graham. Day and Johnson attribute the explicit unboundedness question to Fan Chung and answer it affirmatively in Theorem 2 of their 2017 preprint revision.",
+        "revision": "b4580bdf0ef242d4fcbda2a40a7f6b0ad7a03838",
+        "sha256": "9fe97f2256b2230ed064012c8bb323d9f7fb0063f524c17269a2a87b20344c5e"
+      },
+      "state": "ready",
+      "target_digest": "56bbd8b8532b03a73a212788f968250cfd1e71032ce50e53d5442a47345a2da4"
     }
   }
 }

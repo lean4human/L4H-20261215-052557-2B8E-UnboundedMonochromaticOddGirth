@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "任何有限颜色数初段的函数值都有最大值。再提高阈值即可把见证移到任意颜色数下限之外。",
+      "clause": "unboundedness",
+      "conclusion": "取阈值为任意候选上界加一即可严格超过该上界。无界性也保证每个阈值有达到它的染色。",
+      "definitions": "给定正颜色数，原函数值是所有染色的最短单色奇圈长度所取的最大值。",
+      "dependencies": "等价性使用二分图的奇圈判据、二进制侧标号计数以及有限非空集合的最大值。",
+      "hypotheses": "染色集合有限且非空，每份染色的最短单色奇圈长度由强制存在性确定。",
+      "nonvacuity": "如果所有颜色类均二分，各顶点的二分侧向量必须互异。可用向量数少于固定顶点数。",
+      "quantifiers": "全称量化阈值，随后存在量化正颜色数和对应染色。每个阈值允许采用自己的见证。",
+      "scope_and_credit": "审核对象是 UCSD 第二问。Erdős–Graham 提出整体极值原问，Chung 明列无界性，Day–Johnson 定理 2 回答该子问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当最大值恰等于阈值时，取达到最大值的染色仍是见证。判断严格超过某个整数上界时改用上界加一。",
+      "clause": "least-guaranteed-length",
+      "conclusion": "最大值达到阈值，当且仅当存在染色，其最短单色奇圈达到阈值。最短长度达到阈值等价于所有单色奇圈达到该阈值。",
+      "definitions": "给每份染色取所有颜色的奇圈长度的最小值。覆盖每份染色所需的最小上界等于这些最小值的最大值。",
+      "dependencies": "原始极值定义在数学说明中展开。冻结目标用有限情形下等价的逐阈值存在式完整表达所审核的问句。",
+      "hypotheses": "正调色板允许常值染色，顶点和调色板有限。所有染色都至少有一个单色奇圈。",
+      "nonvacuity": "完全图每条边都有颜色。若所有颜色类无奇圈，边的颜色迫使两端的二分侧向量在该坐标不同，从而形成不可能的注入。",
+      "quantifiers": "题面先对固定颜色数的全部染色给出存在短奇圈的保证。换成最短长度的最大值后，达到阈值只需一份见证染色。",
+      "scope_and_credit": "UCSD 同一段给出最小保证定义。独立录入的是第二问，第一问所求的精确函数值属于母题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值零至三可由单色三角形见证。阈值四要求排除三角形，两个五圈给出双色见证。",
+      "clause": "threshold-domain",
+      "conclusion": "阈值一的同一份染色自动覆盖零。任意正阈值直接适用书面定理。",
+      "definitions": "自然数阈值是对奇圈边数的下界，允许取零或偶数。奇偶约束作用于圈长。",
+      "dependencies": "冻结文件以自然数约束输入域。零阈值只需长度非负和一个合法染色见证。",
+      "hypotheses": "冻结中英文明确允许零。Day–Johnson 定理 2 从正整数阈值出发。",
+      "nonvacuity": "极小阈值存在直接见证。任意大阈值仍限制实际出现的圈，因为完全图阶数强制单色奇圈存在。",
+      "quantifiers": "阈值的全称量词覆盖全部自然数，并位于颜色数和染色两项存在量词之前。",
+      "scope_and_credit": "零阈值的显式覆盖保全 UCSD 原问。定理 2 的正阈值表述提供完整的书面答案。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "颜色数一对应三个顶点及唯一边染色，给出长度三的单色圈。零颜色被明示排除。",
+      "clause": "positive-colour-count",
+      "conclusion": "每个阈值要求给出一对颜色数与染色。各阈值的两个见证可以独立选择。",
+      "definitions": "英文和中文的颜色数 n 对应 Lean 的 k。类型 Fin k 的元素就是调色板中的颜色。",
+      "dependencies": "颜色数和阈值使用自然数，颜色使用有限类型。闭游走的颜色由外层固定的 i 给定。",
+      "hypotheses": "条件 0 < k 与题面正整数域相符。图的阶数以及调色板大小由同一个 k 决定。",
+      "nonvacuity": "正整数大小的调色板非空，每条边可以取色。任意固定颜色数的见证仍受奇圈长度条件约束。",
+      "quantifiers": "固定阈值后存在量化颜色数，再存在量化对应调色板上的染色。随后遍历该染色的所有颜色。",
+      "scope_and_credit": "Day–Johnson 定理 2 给出存在式的颜色数，其证明由双色构造起步。推论 6 另有充分大颜色数的结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一个颜色时顶点数为三，两个颜色时顶点数为五。这两例分别对应三角形和论文的双色起始构造。",
+      "clause": "complete-graph-order",
+      "conclusion": "Lean 的幂后再加一与双语完全图下标一致。四处 KaTeX MathML 均显示加一位于幂之外。",
+      "definitions": "Fin (2 ^ k + 1) 的基数为二的 k 次方加一。完全图将所有不同顶点的无序对作为边。",
+      "dependencies": "自然数幂计算顶点数，Fin 给出精确基数。Sym2 为所有这些顶点提供无序对。",
+      "hypotheses": "Erdős–Graham 第 526 页和 UCSD 条目采用超过 k 个二分子图划分极限一个顶点的阶数。",
+      "nonvacuity": "二的 k 次方个顶点可按二进制标签首个不同坐标着色。多一个顶点时所有颜色类同时二分不可能。",
+      "quantifiers": "颜色数选定后，有限顶点集的大小随之确定。染色函数覆盖该顶点集的每对不同顶点。",
+      "scope_and_credit": "原刊第 6 节第 (iii) 项、UCSD 第二问以及 Day–Johnson 定理 2 采用同一阶数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "函数可给对角对任意颜色，fromRel 排除这些对。调色板容许闲置颜色，符合冻结假设。",
+      "clause": "undirected-edge-colouring",
+      "conclusion": "每条完全图边在唯一的颜色子图内。该颜色子图的游走沿途每条边的颜色均为 i。",
+      "definitions": "Sym2 等同于交换端点后的无序对。fromRel 的邻接要求端点不同，并允许原关系在任一方向成立。",
+      "dependencies": "题仓固定 Mathlib 的 Sym2.eq_swap 与 SimpleGraph.fromRel_adj 给出对称及邻接的精确依据。",
+      "hypotheses": "Sym2.eq_swap 使命题 color s(a, b) = i 对换端点保持相同。因此邻接恰对应不同顶点连边取色 i。",
+      "nonvacuity": "不同顶点的每一对都有颜色，并且该颜色由函数唯一指定。各子图的边集构成完整边集的划分。",
+      "quantifiers": "先固定全图的一个总赋色，再对每个调色板颜色 i 选出对应的同顶点集子图。",
+      "scope_and_credit": "Day–Johnson 第 2 节用不同顶点的无序对定义颜色边和单色子图，对应 UCSD 的边划分。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空游走和沿同一边往返由 IsCycle 排除，偶数长度的简单圈由 Odd 排除。不同起点方向重复检查同一长度。",
+      "clause": "simple-odd-cycles",
+      "conclusion": "每个单色简单奇圈可选择起点和方向给出一个合格游走。任何合格游走沿其顶点序列给出一个单色简单奇圈。",
+      "definitions": "IsCycle 要求非空闭巡迹且除闭合端点外顶点互异。Odd w.length 要求圈的边数为奇数。",
+      "dependencies": "固定 Mathlib 的 Paths、Walk.Basic 和 Algebra.Ring.Parity 给出 IsCycle、边计数与奇性。外部奇圈长度集的谓词在冻结文件中已展开。",
+      "hypotheses": "每个游走步使用同一简单子图的邻接边。IsCycle 已蕴含长度至少三，正好覆盖题面假设。",
+      "nonvacuity": "允许个别颜色类无奇圈。二分侧向量计数保证至少有一个颜色类提供合格游走。",
+      "quantifiers": "固定一个颜色后量化每个起点和该单色子图中从起点返回原处的所有游走。",
+      "scope_and_credit": "形式化条件逐项对应 Day–Johnson 所用奇围长。固定 Formal Conjectures 的 E609 主声明处理另一极值范围且含 sorry。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r ≤ w.length 包含等号，与论文 at least 一致。五圈通过阈值五，在阈值六时被排除。",
+      "clause": "inclusive-bound",
+      "conclusion": "若旧式成立，将合格游走的长度代入旧式。若新版成立，对旧式集合成员取见证游走，应用新版再用长度相等得到原下界。",
+      "definitions": "给定颜色，原长度集合的成员等价于存在有此长度的闭游走，满足 IsCycle 及长度为奇数。",
+      "dependencies": "冻结 Lean 依赖闭游走、IsCycle、Odd 和自然数序。旧定义仅用于建立语义等价，不再承担导入依赖。",
+      "hypotheses": "连续的两个蕴含前件共同筛出单色简单奇圈。由长度相等可以把成员奇性与游走奇性互换。",
+      "nonvacuity": "全图保证至少一个颜色类有实际奇圈，长度下界在每个候选染色上都有需检查的实例。",
+      "quantifiers": "同一存在见证染色必须遍历每个颜色、每个起点及该颜色子图的每个闭游走。",
+      "scope_and_credit": "Day–Johnson v2 定理 2 与第 4 页证明完整支持该包含等号的阈值下界，推论 6 的定量结论作背景。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3511ca50c384fbbfc83d6ccb2d1f8eba55c1164fbaedc2aa80ac8dc6d9dc4e06",
+  "repository": "lean4human/L4H-20261215-052557-2B8E-UnboundedMonochromaticOddGirth",
+  "reviewer_operation": "site-review-ikyDf0pfg6omd2C3yjgpaHVTDfkjYK6hKdoI0JyFdYA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定正颜色数，二分侧计数确保任何一份染色都有单色奇圈。染色集合有限非空，所以每份染色的最短单色奇圈长度在全体染色上可取最大，等于原文 f(n) 的最小通用保证。给定阈值，存在一份染色全部单色奇圈达到该阈值，当且仅当该颜色数的 f(n) 达到该阈值。因此冻结目标完整回答 UCSD 的无界问。新版的闭游走条件与逐颜色的奇圈长度集合条件可互推。Day–Johnson v2 定理 2 及第 2 节证明给出全部正阈值，任一正阈值的同一见证覆盖零阈值。",
+  "source_digest": "9fe97f2256b2230ed064012c8bb323d9f7fb0063f524c17269a2a87b20344c5e",
+  "target_id": "proposition"
+}
