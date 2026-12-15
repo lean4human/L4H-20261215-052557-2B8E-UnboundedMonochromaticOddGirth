@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is $f(n)$ unbounded?",
+      "id": "unboundedness",
+      "lean_fragment": "∀ r : ℕ, ∃ k : ℕ, 0 < k ∧\n  ∃ color : Sym2 (Fin (2 ^ k + 1)) → Fin k,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $f(n)$ be the least integer $m$ such that every $n$-colour edge colouring of $K_{2^n+1}$ contains a monochromatic odd cycle of length at most $m$.",
+      "id": "least-guaranteed-length",
+      "lean_fragment": "∀ (i : Fin k) (u : Fin (2 ^ k + 1))\n      (w : (SimpleGraph.fromRel\n        (fun a b : Fin (2 ^ k + 1) => color s(a, b) = i)).Walk u u),\n      w.IsCycle → Odd w.length → r ≤ w.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "阈值 $r$ 为非负整数。",
+      "id": "threshold-domain",
+      "lean_fragment": "∀ r : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a positive integer $n$ and an $n$-colour edge colouring of $K_{2^n+1}$",
+      "id": "positive-colour-count",
+      "lean_fragment": "∀ r : ℕ, ∃ k : ℕ, 0 < k ∧\n  ∃ color : Sym2 (Fin (2 ^ k + 1)) → Fin k,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "完全图 $K_{2^n+1}$ 的每个 $n$ 色边染色",
+      "id": "complete-graph-order",
+      "lean_fragment": "Sym2 (Fin (2 ^ k + 1)) → Fin k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each unordered pair of distinct vertices receives one colour from the palette.",
+      "id": "undirected-edge-colouring",
+      "lean_fragment": "SimpleGraph.fromRel\n        (fun a b : Fin (2 ^ k + 1) => color s(a, b) = i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "圈为长度至少为 $3$ 的简单圈。",
+      "id": "simple-odd-cycles",
+      "lean_fragment": "(w : (SimpleGraph.fromRel\n        (fun a b : Fin (2 ^ k + 1) => color s(a, b) = i)).Walk u u),\n      w.IsCycle → Odd w.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使其中每个单色奇圈的长度都至少为 $r$？",
+      "id": "inclusive-bound",
+      "lean_fragment": "∀ (i : Fin k) (u : Fin (2 ^ k + 1))\n      (w : (SimpleGraph.fromRel\n        (fun a b : Fin (2 ^ k + 1) => color s(a, b) = i)).Walk u u),\n      w.IsCycle → Odd w.length → r ≤ w.length",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b4580bdf0ef242d4fcbda2a40a7f6b0ad7a03838",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the existence of a colouring at every finite length threshold through a universal bound on simple odd closed walks in its colour classes. The review checks this formulation against the original question and matches it to the written proof.",
+      "credit": "Erdős and Graham posed the parent extremal problem in 1975. Chung explicitly included the unboundedness question as item 75 of her 1997 survey, crediting Erdős and Graham. Day and Johnson credit Chung for the explicit question and answer it affirmatively in Theorem 2 of their 2017 preprint revision.",
+      "motivation": "One vertex beyond the bipartite decomposition limit forces some monochromatic odd cycle. The question asks whether a suitable choice of palette size and colouring can make the shortest such cycle exceed every prescribed bound.",
+      "statement": "For each positive integer $n$, let $f(n)$ be the least integer $m$ such that every $n$-colour edge colouring of $K_{2^n+1}$ contains a monochromatic odd cycle of length at most $m$. Is $f(n)$ unbounded? Equivalently, for every length threshold $r$, does there exist a positive integer $n$ and an $n$-colour edge colouring of $K_{2^n+1}$ in which every monochromatic odd cycle has length at least $r$?",
+      "title": "Unbounded monochromatic odd girth in edge-coloured complete graphs"
+    },
+    "zh": {
+      "contribution": "固定目标用各颜色子图中简单闭游走的奇数长度下界，表达每个有限阈值所需的染色存在性。本次复核逐项对照该表述、原文问句和书面解答。",
+      "credit": "Erdős 与 Graham 在 1975 年提出整体极值原问。Chung 在 1997 年综述第 75 题明列无界问，并将该题归二人。Day 与 Johnson 把显式无界问归 Chung，并在 2017 年修订版的定理 2 给出肯定答案。",
+      "motivation": "完全图比可按调色板分成二分子图的极限多一个顶点时，每种边染色都含单色奇圈。这个子问询问能否选择颜色数与染色，使其中最短的单色奇圈超过任意指定上界。",
+      "statement": "对每个正整数 $n$，令 $f(n)$ 为满足下述条件的最小整数 $m$：完全图 $K_{2^n+1}$ 的每个 $n$ 色边染色都含有长度至多为 $m$ 的单色奇圈。问 $f(n)$ 是否无界。等价地，是否对每个长度阈值 $r$，都存在正整数 $n$ 和 $K_{2^n+1}$ 的一个 $n$ 色边染色，使其中每个单色奇圈的长度都至少为 $r$？",
+      "title": "完全图边染色中单色奇围长的无界性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-052557-2B8E-UnboundedMonochromaticOddGirth",
+  "review_scope": {
+    "boundary_cases": "长度的下界允许等号。单色三角形覆盖阈值零至三，互补的双色五圈覆盖四和五。偶长度不满足 Odd。",
+    "correspondence": {
+      "conclusion": "每个自然数阈值都有一个正颜色数和一份对应染色，其中任一单色简单奇圈长度至少为该阈值。",
+      "correspondence": "Walk u u 指同色子图的闭游走，IsCycle 筛选简单圈，Odd 筛选奇数边长。把旧奇圈长度集合的成员展开再用见证长度代换，得到和新版相同的下界。",
+      "definitions": "颜色子图由所有取得该色的无序边组成，每个颜色使用相同点集。最短单色奇圈是其中各个简单奇圈长度的最小值，题面定义的 f(n) 取这一最小值在所有染色中的最大值。",
+      "hypotheses": "阈值 r 为自然数，颜色数 k 为正整数。完全图有二的 k 次方再加一个顶点，每个不同顶点的无序对得到调色板中的一种颜色。",
+      "reviewer": "site-review-ikyDf0pfg6omd2C3yjgpaHVTDfkjYK6hKdoI0JyFdYA",
+      "scope": "2B8E 的精确范围为 UCSD 第二问。Day–Johnson 定理 2 给出完整书面解答。1975 年原刊给出母题，推论 6 另有充分大颜色数的定量保证。",
+      "source_statement": "UCSD《Decomposing a complete graph to avoid small odd cycles》第二个 Problem 明问 “Is f(n) unbounded as n → ∞?”。Chung 1997 年综述第 75 题也列出无界问，1975 年原刊第 6 节第 (iii) 项定位母题。"
+    },
+    "dependencies": "题仓登记 Lean v4.35.0 和 Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679。固定 Mathlib 的相应源声明支持 Sym2、fromRel、Walk、IsCycle、length 和 Odd。正式 elaboration 回执仍待核实。",
+    "domains": "用 Fin (2 ^ k + 1) 取顶点、Fin k 取颜色，阈值及长度属于自然数。Sym2 包含的对角对会被 fromRel 排除。",
+    "nonvacuity": "若每个颜色子图均无奇圈，每个子图均二分。给顶点记下各颜色的二分侧，各边的颜色使其端点至少在该坐标不同。二的 k 次方个可能标签不足以区分二的 k 次方加一个顶点。",
+    "preparer": "site-publication-b4580bdf0ef242d4fcbda2a40a7f6b0ad7a03838",
+    "reviewer": "site-review-ikyDf0pfg6omd2C3yjgpaHVTDfkjYK6hKdoI0JyFdYA",
+    "source_sha256": "9fe97f2256b2230ed064012c8bb323d9f7fb0063f524c17269a2a87b20344c5e",
+    "target_digest": "56bbd8b8532b03a73a212788f968250cfd1e71032ce50e53d5442a47345a2da4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "UCSD Erdős graph theory problem collection, Decomposing a complete graph to avoid small odd cycles, second Problem",
+    "path": "README.md",
+    "prior_credit": "The UCSD entry labels the question as proposed by Erdős and Graham. Day and Johnson attribute the explicit unboundedness question to Fan Chung and answer it affirmatively in Theorem 2 of their 2017 preprint revision.",
+    "revision": "b4580bdf0ef242d4fcbda2a40a7f6b0ad7a03838",
+    "sha256": "9fe97f2256b2230ed064012c8bb323d9f7fb0063f524c17269a2a87b20344c5e"
+  },
+  "source_digest": "9fe97f2256b2230ed064012c8bb323d9f7fb0063f524c17269a2a87b20344c5e",
+  "sources": {
+    "README.md": {
+      "sha256": "9fe97f2256b2230ed064012c8bb323d9f7fb0063f524c17269a2a87b20344c5e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ r : ℕ, ∃ k : ℕ, 0 < k ∧\n  ∃ color : Sym2 (Fin (2 ^ k + 1)) → Fin k,\n    ∀ (i : Fin k) (u : Fin (2 ^ k + 1))\n      (w : (SimpleGraph.fromRel\n        (fun a b : Fin (2 ^ k + 1) => color s(a, b) = i)).Walk u u),\n      w.IsCycle → Odd w.length → r ≤ w.length\n)\n",
+    "state": "preparing",
+    "target_digest": "56bbd8b8532b03a73a212788f968250cfd1e71032ce50e53d5442a47345a2da4"
+  },
+  "target_id": "proposition"
+}
