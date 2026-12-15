@@ -28,7 +28,7 @@ Location: UCSD Erdős graph theory problem collection, Decomposing a complete gr
 
 The UCSD entry labels the question as proposed by Erdős and Graham. Day and Johnson attribute the explicit unboundedness question to Fan Chung and answer it affirmatively in Theorem 2 of their 2017 preprint revision.
 
-Previous manuscript commit: `02fe23c5ddd9cc8c31bcf14b563710891288f12b`
+Previous manuscript commit: `0665781c429e0b2374bd4e9184c0c9a55ae5976d`
 
 ## 中文题名
 
